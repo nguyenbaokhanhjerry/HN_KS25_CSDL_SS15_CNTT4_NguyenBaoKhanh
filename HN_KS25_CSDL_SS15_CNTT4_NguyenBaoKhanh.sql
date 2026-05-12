@@ -31,6 +31,25 @@ CREATE TABLE grade_log (
     FOREIGN KEY (student_id) REFERENCES students(student_id)
 );
 
+INSERT INTO students (student_id, full_name, total_debt)
+VALUES 
+('SV01', 'Nguyen Van A', 2000000),
+('SV02', 'Ha Bich Ngoc', 5000000),
+('SV03', 'Tran Van B', 0);
+
+INSERT INTO subjects (subject_id, subject_name, credits)
+VALUES 
+('MH01', 'Toan Cao Cap', 3),
+('MH02', 'Lap Trinh C', 4),
+('MH03', 'Kinh Te Vi Mo', 2);
+
+INSERT INTO grades (student_id, subject_id, score)
+VALUES 
+('SV01', 'MH01', -5),
+('SV01', 'MH02', 12),
+('SV02', 'MH01', 8.5),
+('SV03', 'MH03', 7.0);
+
 -- Câu 1 (Trigger - 20đ): Nhà trường yêu cầu điểm số (score) nhập vào hệ thống phải luôn hợp lệ (từ 0 đến 10). Hãy viết một Trigger có tên tg_check_score chạy trước khi thêm (BEFORE INSERT) dữ liệu vào bảng grades.
 -- Nếu người dùng nhập score < 0 thì tự động gán về 0.
 -- Nếu người dùng nhập score > 10 thì tự động gán về 10.
